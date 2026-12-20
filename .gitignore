@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+
+# Secrets – never commit
+.env
+*.pem
+*service_account*.json
+credentials*.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# dbt
+dbt/**/target/
+dbt/**/logs/
+dbt/**/dbt_packages/
+
+# Airflow
+airflow/logs/
+
+# Data files belong in S3, not Git
+*.parquet
+*.csv
