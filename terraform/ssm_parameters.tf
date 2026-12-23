@@ -35,3 +35,31 @@ resource "aws_ssm_parameter" "source_aws" {
   })
   value_wo_version = var.source_credentials_version
 }
+
+# --- Google Sheets service account ---------------------------------------
+variable "google_service_account_json" {
+  description = "Google service account key JSON for Sheets ingestion. Write-only: never stored in state."
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+
+  validation {
+    condition     = can(jsondecode(var.google_service_account_json).client_email)
+    error_message = "Must be a Google service account key JSON with a client_email field."
+  }
+}
+
+variable "google_credentials_version" {
+  description = "Bump to push a rotated Google key into SSM."
+  type        = number
+  default     = 1
+}
+
+resource "aws_ssm_parameter" "google_service_account" {
+  name             = "${local.ssm_prefix}/google/service_account"
+  description      = "Google service account key used to read the CDEBite Google Sheets."
+  type             = "SecureString"
+  tier             = "Standard"
+  value_wo         = var.google_service_account_json
+  value_wo_version = var.google_credentials_version
+}
