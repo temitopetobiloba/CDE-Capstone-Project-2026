@@ -25,3 +25,4 @@ airflow/logs/
 # Data files belong in S3, not Git
 *.parquet
 *.csv
+*.tfplan
